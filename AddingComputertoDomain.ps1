@@ -3,9 +3,9 @@
 #                   STATIC VARIABLES                        
 #                                                           
 #############################################################
-$global:envDomain = "instamed\"
-$global:envPasswordText = "InstaMed Corporate Domain"
-$global:OU = "OU=workstation,OU=Instamed,DC=instamed,DC=com"
+$global:envDomain = "domain\"
+$global:envPasswordText = "Company Corporate Domain"
+$global:OU = "OU=workstation,OU=Company,DC=dpmain,DC=com"
 #############################################################
 #                                                           
 #                       FUNCTIONS                           
@@ -32,7 +32,7 @@ Function Get-DialogWindow
 Function Get-YourUserInfo
 {
 	#Input section for Username
-	$global:yourUserName = [Microsoft.VisualBasic.Interaction]::InputBox("Enter your InstaMed Corparte User Name", "Corp UserName", $null)
+	$global:yourUserName = [Microsoft.VisualBasic.Interaction]::InputBox("Enter your Company Corparte User Name", "Corp UserName", $null)
 	$global:yourFullName = Get-YourFullName
 }
 #Creates Your Full Name
@@ -135,7 +135,7 @@ Function Start-Script
 Function Join-IMDomain
 {
 	Add-Computer -DomainName instamed.com -OUPath $OU -Credential $yourUserCredential
-	$name = [Microsoft.VisualBasic.Interaction]::InputBox("Enter new Computer Name", "Computer Name", "IM-")
+	$name = [Microsoft.VisualBasic.Interaction]::InputBox("Enter new Computer Name", "Computer Name", "")
 	Rename-Computer -NewName $name -DomainCredential $yourUserCredential
 	Restart-Computer
 }
